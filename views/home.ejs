@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+
+    <div class="demo-banner">
+        <h2>👀 You're viewing demo data</h2>
+        <p>Sign up to start tracking your real expenses!</p>
+        <div class="demo-actions">
+            <a href="/auth/signup" class="btn-primary">Get Started Free</a>
+            <a href="/auth/login" class="btn-secondary">Login</a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="stats-grid">
+            <div class="stat-card card-gradient-blue">
+                <div class="stat-icon">💵</div>
+                <div class="stat-content">
+                    <h3>Today's Spending</h3>
+                    <p class="stat-amount">$<%= todaySpending.toFixed(2) %>
+                    </p>
+                    <span class="stat-label">Looking good! 👍</span>
+                </div>
+            </div>
+
+            <div class="stat-card card-gradient-green">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <h3>This Week</h3>
+                    <p class="stat-amount">$<%= weekSpending.toFixed(2) %>
+                    </p>
+                    <span class="stat-label">82% of budget 📊</span>
+                </div>
+            </div>
+
+            <div class="stat-card card-gradient-pink">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <h3>Budget Left</h3>
+                    <p class="stat-amount">$<%= budgetLeft.toFixed(2) %>
+                    </p>
+                    <span class="stat-label">Keep it up! 💪</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💸 Spending by Category</h2>
+            <div class="categories-grid">
+                <% categories.forEach((cat, index)=> { %>
+                    <div class="category-badge category-<%= index %>">
+                        <div class="category-icon">
+                            <% if (cat.category.includes('Food')) { %>🍕
+                                <% } else if (cat.category.includes('Transport')) { %>🚗
+                                    <% } else if (cat.category.includes('Entertainment')) { %>🎮
+                                        <% } else if (cat.category.includes('Shopping')) { %>🛍️
+                                            <% } else { %>💡<% } %>
+                        </div>
+                        <span class="category-amount">$<%= cat.total %></span>
+                    </div>
+                    <% }); %>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>⚡ Recent Expenses</h2>
+            </div>
+            <div class="expenses-list">
+                <% recentExpenses.forEach(expense=> { %>
+                    <div class="expense-item">
+                        <div class="expense-icon">🍕</div>
+                        <div class="expense-details">
+                            <h4>
+                                <%= expense.description %>
+                            </h4>
+                            <p>
+                                <%= expense.category %> • <%= expense.date %>
+                            </p>
+                        </div>
+                        <div class="expense-amount">$<%= expense.amount.toFixed(2) %>
+                        </div>
+                    </div>
+                    <% }); %>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

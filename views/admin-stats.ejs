@@ -1,0 +1,96 @@
+<%- include('partials/header') %>
+
+    <div class="admin-container">
+        <div class="page-header">
+            <h2>📊 System Statistics</h2>
+            <p class="subtitle">Overview of platform activity</p>
+        </div>
+
+        <div class="admin-stats-grid">
+            <div class="admin-stat-card card-blue">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <h3>
+                        <%= totalUsers %>
+                    </h3>
+                    <p>Total Users</p>
+                </div>
+            </div>
+
+            <div class="admin-stat-card card-green">
+                <div class="stat-icon">📝</div>
+                <div class="stat-info">
+                    <h3>
+                        <%= totalExpenses %>
+                    </h3>
+                    <p>Total Expenses</p>
+                </div>
+            </div>
+
+            <div class="admin-stat-card card-pink">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <h3>$<%= totalAmount.toFixed(2) %>
+                    </h3>
+                    <p>Total Amount Tracked</p>
+                </div>
+            </div>
+
+            <div class="admin-stat-card card-purple">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                    <h3>$<%= totalUsers> 0 ? (totalAmount / totalUsers).toFixed(2) : '0.00' %></h3>
+                    <p>Avg per User</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💸 Spending by Category (Platform-wide)</h2>
+            <div class="category-breakdown">
+                <% if (categories.length===0) { %>
+                    <p class="empty-state">No expense data yet</p>
+                    <% } else { %>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Total Amount</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% categories.forEach(cat=> { %>
+                                    <tr>
+                                        <td>
+                                            <% if (cat.category.toLowerCase().includes('food')) { %>🍕
+                                                <% } else if (cat.category.toLowerCase().includes('transport')) { %>🚗
+                                                    <% } else if (cat.category.toLowerCase().includes('entertainment'))
+                                                        { %>🎮
+                                                        <% } else if (cat.category.toLowerCase().includes('shopping')) {
+                                                            %>🛍️
+                                                            <% } else if (cat.category.toLowerCase().includes('util')) {
+                                                                %>💡
+                                                                <% } else { %>📦<% } %>
+                                                                        <%= cat.category %>
+                                        </td>
+                                        <td>$<%= parseFloat(cat.total).toFixed(2) %>
+                                        </td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill"
+                                                    style="width: <%= (parseFloat(cat.total) / totalAmount * 100).toFixed(1) %>%">
+                                                    <%= (parseFloat(cat.total) / totalAmount * 100).toFixed(1) %>%
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                            </tbody>
+                        </table>
+                        <% } %>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

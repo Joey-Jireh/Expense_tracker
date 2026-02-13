@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= typeof title !=='undefined' ? title : 'Budget Buddies' %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon">💰</div>
+            <h1>Budget Buddies</h1>
+        </div>
+        <% if (typeof userName !=='undefined' && userName) { %>
+            <div class="nav-menu">
+                <span class="greeting">Hey <%= userName %> 👋</span>
+                <a href="/expenses/dashboard">Dashboard</a>
+                <a href="/expenses/all">Expenses</a>
+                <% if (typeof isAdmin !=='undefined' && isAdmin) { %>
+                    <a href="/expenses/admin/users">Users</a>
+                    <a href="/expenses/admin/stats">Stats</a>
+                    <% } %>
+                        <a href="/auth/logout" class="logout-btn">Logout</a>
+            </div>
+            <% } else if (typeof isGuest !=='undefined' && isGuest) { %>
+                <div class="nav-menu">
+                    <span class="demo-badge">DEMO MODE</span>
+                    <a href="/auth/login" class="btn-primary">Login</a>
+                    <a href="/auth/signup" class="btn-secondary">Sign Up</a>
+                </div>
+                <% } %>
+    </nav>
+    <main class="container">

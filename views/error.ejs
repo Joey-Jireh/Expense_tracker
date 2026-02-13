@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+    <div class="error-container">
+        <div class="error-card">
+            <h1>
+                <%= error.status || 500 %>
+            </h1>
+            <h2>
+                <%= message %>
+            </h2>
+            <p>Oops! Something went wrong.</p>
+            <a href="/expenses/dashboard" class="btn-primary">Go to Dashboard</a>
+            <a href="/" class="btn-secondary">Go Home</a>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
